@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Chhath Puja Wishes!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6348;
+            --secondary-color: #ffc371;
+            --text-dark: #4a0e0e;
+            --text-light: #572c0b;
+            --whatsapp-color: #25D366;
+            --facebook-color: #1877F2;
+            --copy-color: #6c757d;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', 'Tiro Devanagari Hindi', sans-serif;
+            background: linear-gradient(to top, #4a0e0e, #ff5f6d, var(--secondary-color));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-sizing: border-box;
+            color: #333;
+            overflow: hidden;
+        }
+        
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            max-width: 420px; /* Mobile ke liye optimal width */
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 5px #ff6b6b, 0 0 10px #ff6b6b, 0 0 15px #ff6b6b; }
+            50% { text-shadow: 0 0 10px #feca57, 0 0 20px #feca57, 0 0 30px #feca57; }
+        }
+        
+        .animated-text {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            animation: glow 3s infinite ease-in-out;
+            color: #d63031;
+            font-size: clamp(2em, 8vw, 2.5em); /* Responsive font size */
+            margin-bottom: 10px;
+        }
+
+        #wish-message h2 {
+            color: #e67e22;
+            font-size: clamp(1.4em, 5vw, 1.6em);
+            margin-top: 0;
+        }
+
+        .sender-name-wrapper {
+            background-color: #ffdd59;
+            padding: 5px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .main-gif {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: 3px solid white;
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--text-light);
+            margin: 25px 10px;
+            font-size: clamp(1em, 4vw, 1.1em);
+            line-height: 1.6;
+        }
+
+        #create-wish h3, #share-section h4 {
+            color: #006266;
+            margin-top: 25px;
+            font-size: clamp(1em, 4.5vw, 1.1em);
+            margin-bottom: 15px;
+        }
+
+        #name-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border-radius: 8px;
+            border: 2px solid #ccc;
+            margin-bottom: 15px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        
+        #name-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        #share-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: opacity 0.3s;
+        }
+        .share-btn:hover { opacity: 0.9; }
+        .share-btn svg { width: 24px; height: 24px; fill: white; }
+
+        .whatsapp { background-color: var(--whatsapp-color); }
+        .facebook { background-color: var(--facebook-color); }
+        .copy { background-color: var(--copy-color); border: none; width: 100%; }
+        #copy-feedback { color: green; font-weight: bold; height: 20px; margin-top: 10px; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="container">
+        <!-- Wish Section -->
+        <div id="wish-message" class="hidden">
+            <h1 class="animated-text">Happy Chhath Puja</h1>
+            <div class="sender-name-wrapper">
+                <h2 id="sender-name"></h2>
+            </div>
+        </div>
+        <div id="initial-view">
+            <h1 class="animated-text">Happy Chhath Puja</h1>
+        </div>
+        
+        <img src="chhath.gif" alt="Chhath Puja Animation" class="main-gif">
+
+        <p class="quote">"उगते हुए सूरज से मिले आशीर्वाद, डूबते हुए सूरज से मिले सेहत का वरदान। छठ मैया पूरी करें आपकी हर मनोकामना।"</p>
+        
+        <!-- Form to create wish -->
+        <div id="create-wish">
+            <h3>इस छठ पूजा पर अपने दोस्तों को शुभकामनाएं भेजें!</h3>
+            <input type="text" id="name-input" placeholder="यहां अपना नाम लिखें और शुभकामना भेजे..!">
+        </div>
+
+        <!-- Share Buttons Section -->
+        <div id="share-section" class="hidden">
+            <h4>अपने दोस्तों के साथ शेयर करें:</h4>
+            <a href="#" id="whatsapp-share-btn" class="share-btn whatsapp" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" role="img" aria-label="WhatsApp Logo"><path d="M16.75,13.96C17,14.26 17.21,14.74 17.38,15.15C17.56,15.56 17.61,16.04 17.56,16.29C17.51,16.54 17.46,16.71 17.26,16.91C17.06,17.11 16.76,17.21 16.46,17.21C16.16,17.21 15.76,17.16 15.11,16.91C14.46,16.66 13.51,16.19 12.36,15.26C11.21,14.34 10.31,13.26 9.66,12.04C9.01,10.81 8.71,9.86 8.71,9.31C8.71,8.76 8.93,8.31 9.16,8.06C9.38,7.81 9.63,7.66 9.86,7.61C10.08,7.56 10.28,7.56 10.46,7.61C10.63,7.66 10.78,7.74 10.91,7.86C11.03,7.99 11.13,8.14 11.21,8.31C11.28,8.49 11.33,8.69 11.33,8.94C11.33,9.19 11.28,9.41 11.16,9.64C11.03,9.86 10.81,10.16 10.71,10.29L10.49,10.61C10.36,10.74 10.26,10.84 10.31,10.96C10.36,11.09 10.49,11.31 10.69,11.61C10.89,11.91 11.21,12.31 11.64,12.79C12.06,13.26 12.51,13.64 12.96,13.89C13.41,14.14 13.73,14.24 13.89,14.24C14.04,14.24 14.14,14.19 14.24,14.04L14.56,13.59C14.69,13.44 14.86,13.31 15.06,13.24C15.26,13.16 15.49,13.14 15.71,13.16C15.94,13.19 16.16,13.26 16.36,13.41C16.56,13.56 16.69,13.73 16.75,13.96M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C10.83,22 9.7,21.76 8.68,21.32L3,23L4.68,17.32C4.24,16.3 4,15.17 4,14A10,10 0 0,1 12,4A10,10 0 0,1 12,2M12,4.65C7.39,4.65 3.65,8.39 3.65,13C3.65,14.33 4,15.58 4.65,16.68L3.34,20.66L7.32,19.35C8.42,20 9.67,20.35 11,20.35C15.61,20.35 19.35,16.61 19.35,12C19.35,7.39 15.61,3.65 11,3.65Z"></path></svg>
+                WhatsApp पर भेजें
+            </a>
+            <a href="#" id="facebook-share-btn" class="share-btn facebook" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" role="img" aria-label="Facebook Logo"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.81C10.44 7.31 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 12 2.04Z"></path></svg>
+                Facebook पर भेजें
+            </a>
+            <button id="copy-btn" class="share-btn copy" onclick="copyGeneratedLink()">
+                <svg viewBox="0 0 24 24" role="img" aria-label="Copy Icon"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"></path></svg>
+                लिंक कॉपी करें
+            </button>
+            <p id="copy-feedback"></p>
+        </div>
+    </div>
+
+    <script>
+        // --------- FIRECRACKER EFFECT SCRIPT ---------
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let fireworks = [], particles = [];
+        function Firework(sx, sy, tx, ty) { this.x = sx; this.y = sy; this.sx = sx; this.sy = sy; this.tx = tx; this.ty = ty; this.distanceToTarget = Math.sqrt(Math.pow(tx - sx, 2) + Math.pow(ty - sy, 2)); this.distanceTraveled = 0; this.coordinates = []; this.coordinateCount = 3; while (this.coordinateCount--) { this.coordinates.push([this.x, this.y]); } this.angle = Math.atan2(ty - sy, tx - sx); this.speed = 2; this.acceleration = 1.05; this.brightness = Math.random() * 50 + 50; }
+        Firework.prototype.update = function(index) { this.coordinates.pop(); this.coordinates.unshift([this.x, this.y]); this.speed *= this.acceleration; let vx = Math.cos(this.angle) * this.speed; let vy = Math.sin(this.angle) * this.speed; this.distanceTraveled = Math.sqrt(Math.pow(this.x - this.sx, 2) + Math.pow(this.y - this.sy, 2)); if (this.distanceTraveled >= this.distanceToTarget) { createParticles(this.tx, this.ty); fireworks.splice(index, 1); } else { this.x += vx; this.y += vy; } };
+        Firework.prototype.draw = function() { ctx.beginPath(); ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]); ctx.lineTo(this.x, this.y); ctx.strokeStyle = `hsl(${Math.random() * 360}, 100%, ${this.brightness}%)`; ctx.stroke(); };
+        function Particle(x, y) { this.x = x; this.y = y; this.coordinates = []; this.coordinateCount = 5; while (this.coordinateCount--) { this.coordinates.push([this.x, this.y]); } this.angle = Math.random() * Math.PI * 2; this.speed = Math.random() * 10 + 1; this.friction = 0.95; this.gravity = 1; this.hue = Math.random() * 360; this.brightness = Math.random() * 50 + 50; this.alpha = 1; this.decay = Math.random() * 0.03 + 0.015; }
+        Particle.prototype.update = function(index) { this.coordinates.pop(); this.coordinates.unshift([this.x, this.y]); this.speed *= this.friction; this.x += Math.cos(this.angle) * this.speed; this.y += Math.sin(this.angle) * this.speed + this.gravity; this.alpha -= this.decay; if (this.alpha <= this.decay) { particles.splice(index, 1); } };
+        Particle.prototype.draw = function() { ctx.beginPath(); ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]); ctx.lineTo(this.x, this.y); ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, ${this.alpha})`; ctx.stroke(); };
+        function createParticles(x, y) { let particleCount = 30; while (particleCount--) { particles.push(new Particle(x, y)); } }
+        let fireworksInterval; function startFireworks() { fireworksInterval = setInterval(() => { let sx = canvas.width / 2; let sy = canvas.height; let tx = Math.random() * canvas.width; let ty = Math.random() * canvas.height / 2; fireworks.push(new Firework(sx, sy, tx, ty)); }, 250); }
+        function loop() { requestAnimationFrame(loop); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.globalCompositeOperation = 'lighter'; let i = fireworks.length; while (i--) { fireworks[i].draw(); fireworks[i].update(i); } let j = particles.length; while (j--) { particles[j].draw(); particles[j].update(j); } }
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+        // --------- MAIN WISH SCRIPT ---------
+        let generatedWishURL = ''; 
+
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const senderName = params.get('from');
+
+            if (senderName) {
+                document.getElementById('sender-name').innerText = `की तरफ से: ${decodeURIComponent(senderName)}`;
+                document.getElementById('wish-message').classList.remove('hidden');
+                document.getElementById('initial-view').classList.add('hidden');
+                startFireworks();
+                loop();
+            }
+        };
+
+        // Event listener for the Enter key on the input field
+        document.getElementById('name-input').addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault(); // Prevents default form submission
+                generateShareLinks();
+            }
+        });
+
+        function generateShareLinks() {
+            const nameInput = document.getElementById('name-input');
+            const name = nameInput.value.trim();
+            if (name === "") {
+                alert("Please अपना नाम लिखें!");
+                return;
+            }
+
+            const encodedName = encodeURIComponent(name);
+            const baseURL = window.location.origin + window.location.pathname;
+            generatedWishURL = `${baseURL}?from=${encodedName}`;
+
+            const shareText = `${name} की तरफ से आपको छठ पूजा की हार्दिक शुभकामनाएं! ✨\nपूरी wish देखने के लिए लिंक पर क्लिक करें 👇\n`;
+            
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + generatedWishURL)}`;
+            document.getElementById('whatsapp-share-btn').href = whatsappUrl;
+
+            const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(generatedWishURL)}`;
+            document.getElementById('facebook-share-btn').href = facebookUrl;
+
+            document.getElementById('create-wish').classList.add('hidden');
+            document.getElementById('share-section').classList.remove('hidden');
+        }
+
+        function copyGeneratedLink() {
+            const copyFeedback = document.getElementById('copy-feedback');
+            if (!generatedWishURL) return;
+
+            navigator.clipboard.writeText(generatedWishURL).then(() => {
+                copyFeedback.innerText = "लिंक कॉपी हो गया!";
+                setTimeout(() => { copyFeedback.innerText = ''; }, 3000);
+            }, () => {
+                copyFeedback.innerText = "कॉपी नहीं हो पाया!";
+            });
+        }
+    </script>
+ 
+<audio id="bgMusic" autoplay loop>
+  <source src="chhath.mp3" type="audio/mpeg">
+  आपका ब्राउज़र म्यूजिक प्ले नहीं कर सकता।
+</audio>
+
+<script>
+    document.body.addEventListener('click', function () {
+        var music = document.getElementById('bgMusic');
+        if (music.paused) {
+            music.play().catch((e) => {
+                console.log("Autoplay failed", e);
+            });
+        }
+    }, { once: true });
+</script>
+</body>
+</html>
